@@ -1,7 +1,12 @@
 #ifndef MAIN_HPP
 #define MAIN_HPP
 
+#include <raylib.h>
+
 bool isDebug = false;
+
+
+Font coolFont;
 
 struct Vector2D {
     float x;

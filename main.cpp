@@ -14,10 +14,10 @@ int main()
 
     InitWindow(0, 0, "Sneh");
     SetTargetFPS(165);
-    WaitTime(1); // Allow time for window to initialize properly
+    WaitTime(2);
     ToggleFullscreen();
 
-    LoadFont("Motomangucode.ttf");
+    coolFont = LoadFontEx("./Motomangucode.ttf", 24, 0, 250);
 
     WINDOW_WIDTH = GetScreenWidth();
     WINDOW_HEIGHT = GetScreenHeight();

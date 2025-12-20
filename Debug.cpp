@@ -42,9 +42,9 @@ void DrawDebugInfo()
     for (int i = 0; i < massages.size(); i++)
     {
         if (i == 0)
-            DrawText(massages[i].c_str(), 5 + padding, 5 + padding, fontSize, RAYWHITE);
+            DrawTextEx(coolFont, massages[i].c_str(), (Vector2){ 5 + padding, 5 + padding }, fontSize, 1, RAYWHITE);
         else
-        DrawText(massages[i].c_str(), 5 + padding, 5 + padding + (i * (fontSize + lineSpacing*2)), fontSize, RAYWHITE);
+        DrawTextEx(coolFont, massages[i].c_str(), (Vector2){ 5 + padding, 5 + padding + (i * (fontSize + lineSpacing*2)) }, fontSize, 1, RAYWHITE);
     }
     massages.clear();
 }
