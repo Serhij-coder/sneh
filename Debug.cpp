@@ -1,0 +1,50 @@
+#include <raylib.h>
+#include <string>
+#include <vector>
+
+
+
+#include "main.hpp"
+
+// Debug info
+void DrawDebugInfo()
+{
+    // Settings
+    static int fontSize = 24;
+    static int padding = 10;
+    static int lineSpacing = 5;
+
+    // Prepare debug info
+    static std::vector<std::string> massages;
+    massages.push_back("FPS: " + std::to_string(GetFPS()));
+    massages.push_back("Window Size: " + std::to_string(WINDOW_WIDTH) + "x" + std::to_string(WINDOW_HEIGHT));
+    massages.push_back("Flakes amount: " + std::to_string(flakeAmount));
+
+    // Background size definition
+    static int bgWidth = 0;
+    static int bgHeight = 0;
+
+    static int longestString = 0;
+    for (int i = 0; i < massages.size(); i++)
+    {
+        if (massages[i].length() > longestString)
+        {
+            longestString = massages[i].length();
+        }
+    }
+
+    // Background size initialization
+    bgWidth = padding + (longestString * fontSize) + padding;
+    bgHeight = padding + (massages.size() * (fontSize + lineSpacing*2)) + padding;
+
+    // Draw debug info
+    DrawRectangle(5, 5, bgWidth, bgHeight, Color{0, 0, 0, 150}); // semi-transparent background
+    for (int i = 0; i < massages.size(); i++)
+    {
+        if (i == 0)
+            DrawText(massages[i].c_str(), 5 + padding, 5 + padding, fontSize, RAYWHITE);
+        else
+        DrawText(massages[i].c_str(), 5 + padding, 5 + padding + (i * (fontSize + lineSpacing*2)), fontSize, RAYWHITE);
+    }
+    massages.clear();
+}
