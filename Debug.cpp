@@ -2,8 +2,6 @@
 #include <string>
 #include <vector>
 
-
-
 #include "main.hpp"
 
 // Debug info
@@ -35,16 +33,16 @@ void DrawDebugInfo()
 
     // Background size initialization
     bgWidth = padding + (longestString * fontSize) + padding;
-    bgHeight = padding + (massages.size() * (fontSize + lineSpacing*2)) + padding;
+    bgHeight = padding + (massages.size() * (fontSize + lineSpacing * 2)) + padding;
 
     // Draw debug info
     DrawRectangle(5, 5, bgWidth, bgHeight, Color{0, 0, 0, 150}); // semi-transparent background
     for (int i = 0; i < massages.size(); i++)
     {
         if (i == 0)
-            DrawTextEx(coolFont, massages[i].c_str(), (Vector2){ 5 + padding, 5 + padding }, fontSize, 1, RAYWHITE);
+            DrawTextEx(coolFont, massages[i].c_str(), (Vector2){5 + padding, 5 + padding}, fontSize, 1, RAYWHITE);
         else
-        DrawTextEx(coolFont, massages[i].c_str(), (Vector2){ 5 + padding, 5 + padding + (i * (fontSize + lineSpacing*2)) }, fontSize, 1, RAYWHITE);
+            DrawTextEx(coolFont, massages[i].c_str(), (Vector2){5 + padding, 5 + padding + (i * (fontSize + lineSpacing * 2))}, fontSize, 1, RAYWHITE);
     }
     massages.clear();
 }
