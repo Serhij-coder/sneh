@@ -20,6 +20,7 @@ void DrawDebugInfo()
     massages.push_back("Fallen flakes: " + std::to_string(fallenFlakes));
     massages.push_back("Fallen snow height: " + std::to_string(fallenSnowHeight));
     massages.push_back("Speed up level: " + std::to_string(speedUpLevel));
+    massages.push_back("Mouse Position: " + std::to_string(GetMouseX()) + "," + std::to_string(GetMouseY()));
     // Background size definition
     static int bgWidth = 0;
     static int bgHeight = 0;
