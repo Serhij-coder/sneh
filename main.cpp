@@ -9,6 +9,7 @@
 #include "SnowFlake.cpp"
 #include "kniteWithShovel.cpp"
 #include "CongratsText.cpp"
+#include "FallenSnow.cpp"
 
 int main()
 {
@@ -31,7 +32,7 @@ int main()
     for (int i = 0; i < flakesLayers; i++){
         flakes.push_back(std::vector<SnowFlake>());
     }
-    for (int i = 0; i < flakeAmount; ++i)
+    for (int i = 0; i < flakeAmount; i++)
     {
         SnowFlake flake = SnowFlake();
         flakes[flake.getLayer()].push_back(flake);
@@ -42,6 +43,9 @@ int main()
 
     // Init congrats text
     CongratsText congratsText;
+
+    // Init fallen snow
+    FallenSnow fallenSnow;
 
     float deltaTime = GetFrameTime();
 
@@ -101,7 +105,7 @@ int main()
         //     int modifier = (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT)) ? 50 : 10;
         //     flakeAmount += modifier;
         //     flakes.resize(flakeAmount);
-        //     for (int i = flakeAmount - modifier; i < flakeAmount; ++i)
+        //     for (int i = flakeAmount - modifier; i < flakeAmount; i++)
         //     {
         //         flakes[i] = SnowFlake();
         //     }
@@ -124,11 +128,11 @@ int main()
         DrawRectangleGradientV(0, 0, (float)WINDOW_WIDTH, (float)WINDOW_HEIGHT, bgColorGradientTop, bgColorGradientBottom);
 
         // Draw bg snowflakes
-        for (int i = 0; i < flakes[0].size(); ++i)
+        for (int i = 0; i < flakes[0].size(); i++)
         {
             flakes[0][i].draw();
         }
-         for (int i = 0; i < flakes[1].size(); ++i)
+         for (int i = 0; i < flakes[1].size(); i++)
         {
             flakes[1][i].draw();
         }
@@ -140,18 +144,17 @@ int main()
         // knite.draw(GetTime());
 
         // Draw fg snowflakes
-        for (int i = 0; i < flakes[2].size(); ++i)
+        for (int i = 0; i < flakes[2].size(); i++)
         {
             flakes[2][i].draw();
         }
-         for (int i = 0; i < flakes[3].size(); ++i)
+         for (int i = 0; i < flakes[3].size(); i++)
         {
             flakes[3][i].draw();
         }
 
         // Draw fallen snow
-        fallenSnowHeight = fallenFlakes / 200;
-        DrawRectangle(0, WINDOW_HEIGHT - fallenSnowHeight, (int)WINDOW_WIDTH, (int)fallenSnowHeight, WHITE);
+        fallenSnow.update();
 
         // Draw debug info
         if (isDebug)
