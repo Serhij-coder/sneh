@@ -17,12 +17,13 @@ int main()
 
     InitWindow(0, 0, "Sneh");
     SetTargetFPS(165);
-    WaitTime(2);
+    //WaitTime(2);
     ToggleFullscreen();
 
     // Load fonts
     debugFont = LoadFontEx("./Motomangucode.ttf", 24, 0, 250);
     winterFont = LoadFontEx("./WinterPath.ttf", congratFontSize, 0, 250);
+    winterFontOutline = LoadFontEx("./WinterPath.ttf", congratFontSize+2, 0, 250);
 
     WINDOW_WIDTH = GetScreenWidth();
     WINDOW_HEIGHT = GetScreenHeight();

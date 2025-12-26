@@ -9,6 +9,7 @@ bool isDebug = true;
 // Fonts
 Font debugFont;
 Font winterFont;
+Font winterFontOutline;
 
 constexpr int congratFontSize = 96;
 
