@@ -7,6 +7,8 @@
 
 #include "Debug.cpp"
 #include "SnowFlake.cpp"
+#include "kniteWithShovel.cpp"
+#include "CongratsText.cpp"
 
 int main()
 {
@@ -17,17 +19,31 @@ int main()
     WaitTime(2);
     ToggleFullscreen();
 
-    coolFont = LoadFontEx("./Motomangucode.ttf", 24, 0, 250);
+    // Load fonts
+    debugFont = LoadFontEx("./Motomangucode.ttf", 24, 0, 250);
+    winterFont = LoadFontEx("./WinterPath.ttf", congratFontSize, 0, 250);
 
     WINDOW_WIDTH = GetScreenWidth();
     WINDOW_HEIGHT = GetScreenHeight();
 
     // Initialize snowflakes
-    SnowFlake flakes[flakeAmount];
+    std::vector<std::vector<SnowFlake>> flakes;
+    for (int i = 0; i < flakesLayers; i++){
+        flakes.push_back(std::vector<SnowFlake>());
+    }
     for (int i = 0; i < flakeAmount; ++i)
     {
-        flakes[i] = SnowFlake();
+        SnowFlake flake = SnowFlake();
+        flakes[flake.getLayer()].push_back(flake);
     }
+
+    // Init knite
+    kniteWithShovel knite;
+
+    // Init congrats text
+    CongratsText congratsText;
+
+    float deltaTime = GetFrameTime();
 
     // Initialize background
     Color bgColorGradientTop = Color{64, 135, 177, 255};
@@ -40,15 +56,36 @@ int main()
     while (!WindowShouldClose())
     {
         // Update
-        for (int i = 0; i < flakeAmount; ++i)
-        {
-            flakes[i].update();
-        }
+            for (int layer = 0; layer < flakes.size(); ++layer) {
+                for (size_t j = 0; j < flakes[layer].size(); ++j) {
+                    flakes[layer][j].update(deltaTime);
+                }
+            }
 
         // Handle debug toggle
         if (IsKeyPressed(KEY_F3))
         {
             isDebug = !isDebug;
+        }
+
+        // Speed up time
+        if (IsKeyDown(KEY_SPACE))
+        {
+            if (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))
+            {
+                deltaTime = GetFrameTime() * 10.0f;
+                speedUpLevel = 2;
+            }
+            else
+            {
+                deltaTime = GetFrameTime() * 5.0f;
+                speedUpLevel = 1;
+            }
+        }
+        else
+        {
+            deltaTime = GetFrameTime();
+            speedUpLevel = 0;
         }
 
         // Quit
@@ -57,6 +94,28 @@ int main()
             break;
         }
 
+        // Adjust flakes amount
+        // TODO: fix this part
+        // if (IsKeyDown(KEY_UP))
+        // {
+        //     int modifier = (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT)) ? 50 : 10;
+        //     flakeAmount += modifier;
+        //     flakes.resize(flakeAmount);
+        //     for (int i = flakeAmount - modifier; i < flakeAmount; ++i)
+        //     {
+        //         flakes[i] = SnowFlake();
+        //     }
+        // }
+        // if (IsKeyDown(KEY_DOWN))
+        // {
+        //     int modifier = (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT)) ? 50 : 10;
+        //     if (flakeAmount > modifier)
+        //     {
+        //         flakeAmount -= modifier;
+        //         flakes.resize(flakeAmount);
+        //     }
+        // }
+
         // Draw
         BeginDrawing();
         ClearBackground(BLACK);
@@ -64,27 +123,47 @@ int main()
         // Draw gradient background
         DrawRectangleGradientV(0, 0, (float)WINDOW_WIDTH, (float)WINDOW_HEIGHT, bgColorGradientTop, bgColorGradientBottom);
 
-        // Draw snowflakes
-        for (int i = 0; i < flakeAmount; ++i)
+        // Draw bg snowflakes
+        for (int i = 0; i < flakes[0].size(); ++i)
         {
-            flakes[i].draw();
+            flakes[0][i].draw();
+        }
+         for (int i = 0; i < flakes[1].size(); ++i)
+        {
+            flakes[1][i].draw();
         }
 
-         // Draw ground
-        // DrawRectangle(0, WINDOW_HEIGHT - 50, WINDOW_WIDTH, 50, groundColor);
+        // Draw congratulations text
+        congratsText.updateCongratsText();
+
+        // Draw knite with shovel
+        // knite.draw(GetTime());
+
+        // Draw fg snowflakes
+        for (int i = 0; i < flakes[2].size(); ++i)
+        {
+            flakes[2][i].draw();
+        }
+         for (int i = 0; i < flakes[3].size(); ++i)
+        {
+            flakes[3][i].draw();
+        }
+
+        // Draw fallen snow
+        fallenSnowHeight = fallenFlakes / 200;
+        DrawRectangle(0, WINDOW_HEIGHT - fallenSnowHeight, (int)WINDOW_WIDTH, (int)fallenSnowHeight, WHITE);
 
         // Draw debug info
         if (isDebug)
         {
             DrawDebugInfo();
         }
-        
-        
+
         EndDrawing();
     }
 
     // Cleanup
-    UnloadFont(coolFont);
+    UnloadFont(debugFont);
     CloseWindow();
     return 0;
 }

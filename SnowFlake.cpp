@@ -9,37 +9,37 @@ private:
     Vector2D position;
     float speed;
     Color color;
-    float angel;
+    int layer;    
 
 public:
     SnowFlake()
     {
         size = GetRandomValue(1, 3);
         position = {static_cast<float>(GetRandomValue(0, GetScreenWidth())), -1.0f * static_cast<float>(GetRandomValue(0, GetScreenHeight()))};
-        float speedFlt;
-        int speedInt = GetRandomValue(0, 1000);
-        if (speedInt <= 200)
-            speedFlt = 0.2f;
-        else
-            speedFlt = static_cast<float>(speedInt) / 700.0f;
-        speed = speedFlt;
+        speed = static_cast<float>(GetRandomValue(50, 250)); // Speed
         color = colors[GetRandomValue(0, sizeof(colors) / sizeof(colors[0]) - 1)];
-        angel = static_cast<float>(GetRandomValue(0, 360));
+        layer = GetRandomValue(0, flakesLayers - 1); // Text between layers and mabe parallax effect
     }
 
-    void update()
+    void update(float deltaTime)
     {
-        position.y += speed;
+        position.y += speed * deltaTime;
         // Wrap around screen
         if (position.y > GetScreenHeight())
         {
             position.y = -10.0f;
             position.x = static_cast<float>(GetRandomValue(0, GetScreenWidth())) + GetRandomValue(-20, 20);
+            fallenFlakes++;
         }
     }
 
     void draw()
     {
         DrawCircle((int)position.x, (int)position.y, size, color);
+    }
+
+    int getLayer()
+    {
+        return layer;
     }
 };

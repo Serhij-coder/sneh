@@ -17,7 +17,9 @@ void DrawDebugInfo()
     massages.push_back("FPS: " + std::to_string(GetFPS()));
     massages.push_back("Window Size: " + std::to_string(WINDOW_WIDTH) + "x" + std::to_string(WINDOW_HEIGHT));
     massages.push_back("Flakes amount: " + std::to_string(flakeAmount));
-
+    massages.push_back("Fallen flakes: " + std::to_string(fallenFlakes));
+    massages.push_back("Fallen snow height: " + std::to_string(fallenSnowHeight));
+    massages.push_back("Speed up level: " + std::to_string(speedUpLevel));
     // Background size definition
     static int bgWidth = 0;
     static int bgHeight = 0;
@@ -40,9 +42,9 @@ void DrawDebugInfo()
     for (int i = 0; i < massages.size(); i++)
     {
         if (i == 0)
-            DrawTextEx(coolFont, massages[i].c_str(), (Vector2){5 + padding, 5 + padding}, fontSize, 1, RAYWHITE);
+            DrawTextEx(debugFont, massages[i].c_str(), (Vector2){5 + padding, 5 + padding}, fontSize, 1, RAYWHITE);
         else
-            DrawTextEx(coolFont, massages[i].c_str(), (Vector2){5 + padding, 5 + padding + (i * (fontSize + lineSpacing * 2))}, fontSize, 1, RAYWHITE);
+            DrawTextEx(debugFont, massages[i].c_str(), (Vector2){5 + padding, 5 + padding + (i * (fontSize + lineSpacing * 2))}, fontSize, 1, RAYWHITE);
     }
     massages.clear();
 }

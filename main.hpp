@@ -2,11 +2,19 @@
 #define MAIN_HPP
 
 #include <raylib.h>
+#include <string>
 
-bool isDebug = false;
+bool isDebug = true;
 
+// Fonts
+Font debugFont;
+Font winterFont;
 
-Font coolFont;
+constexpr int congratFontSize = 96;
+
+constexpr int flakesLayers = 4;
+
+// Texturees
 
 struct Vector2D {
     float x;
@@ -14,6 +22,10 @@ struct Vector2D {
 };
 
 int flakeAmount = 2000;
+int fallenFlakes = 0;
+int fallenSnowHeight = 0;
+
+int speedUpLevel = 0;
 
 int WINDOW_WIDTH;
 int WINDOW_HEIGHT;
