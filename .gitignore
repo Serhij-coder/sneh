@@ -1,3 +1,5 @@
 .vscode
 build/
 appDir/
+external/
+build_windows/

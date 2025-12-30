@@ -5,15 +5,17 @@ class FallenSnow
 {
 private:
     int height;
+    bool isContinue = true;
 
     void draw()
     {
-        DrawRectangle(0, WINDOW_HEIGHT - height, (int)WINDOW_WIDTH, height, WHITE);
+        // DrawRectangle(0, WINDOW_HEIGHT - height, (int)WINDOW_WIDTH, height, WHITE);
+        float snowScale = (float)WINDOW_WIDTH / (float)stackedSnowTexture.width;
+        DrawTextureEx(stackedSnowTexture, {0, (float)(WINDOW_HEIGHT - height)}, 0.0f, snowScale, WHITE);
     }
     void flush()
     {
         fallenFlakes = 0;
-        height = 0;
     }
 
 public:
@@ -24,11 +26,18 @@ public:
 
     void update()
     {
-        height = fallenFlakes / 200;
-
-        if (height > WINDOW_HEIGHT * 0.4)
+        if (!isContinue)
         {
             flush();
+            draw();
+            return;
+        }
+
+        height = fallenFlakes / 200;
+
+        if (height > WINDOW_HEIGHT * 0.15f)
+        {
+            isContinue = false;
         }
 
         draw();

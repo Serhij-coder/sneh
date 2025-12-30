@@ -4,7 +4,7 @@
 #include <raylib.h>
 #include <string>
 
-bool isDebug = true;
+bool isDebug = false;
 
 // Fonts
 Font debugFont;
@@ -16,6 +16,9 @@ constexpr int congratFontSize = 96;
 constexpr int flakesLayers = 4;
 
 // Texturees
+Texture2D background;
+Texture2D SnowFlakeTexture;
+Texture2D stackedSnowTexture;
 
 struct Vector2D {
     float x;

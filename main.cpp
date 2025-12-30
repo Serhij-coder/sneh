@@ -7,30 +7,41 @@
 
 #include "Debug.cpp"
 #include "SnowFlake.cpp"
-#include "kniteWithShovel.cpp"
 #include "CongratsText.cpp"
 #include "FallenSnow.cpp"
 
 int main()
 {
     // Initialize window
-
+    SetConfigFlags(FLAG_FULLSCREEN_MODE);
     InitWindow(0, 0, "Sneh");
     SetTargetFPS(165);
-    //WaitTime(2);
-    ToggleFullscreen();
+
+    // Initialize audio
+    InitAudioDevice();
 
     // Load fonts
     debugFont = LoadFontEx("./Motomangucode.ttf", 24, 0, 250);
     winterFont = LoadFontEx("./WinterPath.ttf", congratFontSize, 0, 250);
-    winterFontOutline = LoadFontEx("./WinterPath.ttf", congratFontSize+2, 0, 250);
+    winterFontOutline = LoadFontEx("./WinterPath.ttf", congratFontSize + 2, 0, 250);
+
+    // Load textures
+    background = LoadTexture("./bg.jpg");
+    SnowFlakeTexture = LoadTexture("./flake.png");
+    stackedSnowTexture = LoadTexture("./stackedSnow.png");
+
+    // Load music
+    Music bgMusic = LoadMusicStream("./music1.mp3");
+    PlayMusicStream(bgMusic);
+    SetMusicVolume(bgMusic, 1.0f);
 
     WINDOW_WIDTH = GetScreenWidth();
     WINDOW_HEIGHT = GetScreenHeight();
 
     // Initialize snowflakes
     std::vector<std::vector<SnowFlake>> flakes;
-    for (int i = 0; i < flakesLayers; i++){
+    for (int i = 0; i < flakesLayers; i++)
+    {
         flakes.push_back(std::vector<SnowFlake>());
     }
     for (int i = 0; i < flakeAmount; i++)
@@ -38,9 +49,6 @@ int main()
         SnowFlake flake = SnowFlake();
         flakes[flake.getLayer()].push_back(flake);
     }
-
-    // Init knite
-    kniteWithShovel knite;
 
     // Init congrats text
     CongratsText congratsText;
@@ -59,13 +67,16 @@ int main()
 
     // Main game loop
     while (!WindowShouldClose())
-    {
+    {        // Update music stream
+        UpdateMusicStream(bgMusic);
         // Update
-            for (int layer = 0; layer < flakes.size(); ++layer) {
-                for (size_t j = 0; j < flakes[layer].size(); ++j) {
-                    flakes[layer][j].update(deltaTime);
-                }
+        for (int layer = 0; layer < flakes.size(); ++layer)
+        {
+            for (size_t j = 0; j < flakes[layer].size(); ++j)
+            {
+                flakes[layer][j].update(deltaTime);
             }
+        }
 
         // Handle debug toggle
         if (IsKeyPressed(KEY_F3))
@@ -80,17 +91,20 @@ int main()
             {
                 deltaTime = GetFrameTime() * 10.0f;
                 speedUpLevel = 2;
+                SetMusicPitch(bgMusic, 10.0f);
             }
             else
             {
                 deltaTime = GetFrameTime() * 5.0f;
                 speedUpLevel = 1;
+                SetMusicPitch(bgMusic, 5.0f);
             }
         }
         else
         {
             deltaTime = GetFrameTime();
             speedUpLevel = 0;
+            SetMusicPitch(bgMusic, 1.0f);
         }
 
         // Quit
@@ -126,14 +140,17 @@ int main()
         ClearBackground(BLACK);
 
         // Draw gradient background
-        DrawRectangleGradientV(0, 0, (float)WINDOW_WIDTH, (float)WINDOW_HEIGHT, bgColorGradientTop, bgColorGradientBottom);
+        // DrawRectangleGradientV(0, 0, (float)WINDOW_WIDTH, (float)WINDOW_HEIGHT, bgColorGradientTop, bgColorGradientBottom);
+        // Drow textured background
+        float bgScale = (float)WINDOW_HEIGHT / (float)background.height;
+        DrawTextureEx(background, {0, 0}, 0.0f, bgScale, WHITE);
 
         // Draw bg snowflakes
         for (int i = 0; i < flakes[0].size(); i++)
         {
             flakes[0][i].draw();
         }
-         for (int i = 0; i < flakes[1].size(); i++)
+        for (int i = 0; i < flakes[1].size(); i++)
         {
             flakes[1][i].draw();
         }
@@ -149,7 +166,7 @@ int main()
         {
             flakes[2][i].draw();
         }
-         for (int i = 0; i < flakes[3].size(); i++)
+        for (int i = 0; i < flakes[3].size(); i++)
         {
             flakes[3][i].draw();
         }
@@ -167,7 +184,9 @@ int main()
     }
 
     // Cleanup
+    UnloadMusicStream(bgMusic);
     UnloadFont(debugFont);
+    CloseAudioDevice();
     CloseWindow();
     return 0;
 }

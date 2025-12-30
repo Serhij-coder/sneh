@@ -7,16 +7,19 @@ class CongratsText
 {
 private:
     std::vector<std::string> congratMassages = {
-        "Happy Holidays!",
+        "Merry Christmas!",
+        "Happy new Year!",
         "Season's Greetings!",
-        "Warm Wishes for the Holidays!",
-        "Joyful Winter Celebrations!",
-        "Merry Christmas and Happy New Year!",
-        "Wishing You a Wonderful Holiday Season!",
-        "Celebrate the Magic of Winter!",
-        "Cheers to a Festive Season!",
-        "May Your Holidays Be Bright!",
-        "Sending Holiday Cheer Your Way!"};
+        "Joy and Peace!",
+        "Warm Wishes!",
+        "Happy Holidays!",
+        "Cheers to You!",
+        "Best Wishes!",
+        "Happy Festivities!",
+        "Celebrate Good Times!",
+        "Spread the Joy!",
+        "Peace on Earth!",
+    };
     std::string lastText = "";
     std::string newText = "";
     int ctr = 0;
@@ -39,7 +42,7 @@ private:
 
     void genNewText()
     {
-        newText = congratMassages[GetRandomValue(0, congratMassages.size() - 1)];
+        newText = congratMassages[GetRandomValue(0, congratMassages.size() - 1)];       
         congratTextColor = colors[GetRandomValue(0, colors.size() - 1)];
     }
 
